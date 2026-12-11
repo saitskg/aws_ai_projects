@@ -1,0 +1,42 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadBucketMetadata",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket", "s3:GetBucketLocation"],
+      "Resource": "arn:aws:s3:::retail-conversation-851725469799-us-east-1"
+    },
+    {
+      "Sid": "ReadImmutableArrivalsAndScripts",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": ["arn:aws:s3:::retail-conversation-851725469799-us-east-1/raw/*", "arn:aws:s3:::retail-conversation-851725469799-us-east-1/scripts/*"]
+    },
+    {
+      "Sid": "MaintainTablesAndProcessingState",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject", "s3:AbortMultipartUpload", "s3:ListMultipartUploadParts"],
+      "Resource": [
+        "arn:aws:s3:::retail-conversation-851725469799-us-east-1/warehouse/*", "arn:aws:s3:::retail-conversation-851725469799-us-east-1/state/*",
+        "arn:aws:s3:::retail-conversation-851725469799-us-east-1/quarantine/*", "arn:aws:s3:::retail-conversation-851725469799-us-east-1/temp/*"
+      ]
+    },
+    {
+      "Sid": "CatalogForRetailTables",
+      "Effect": "Allow",
+      "Action": ["glue:GetDatabase", "glue:GetTable", "glue:GetTables", "glue:CreateTable", "glue:UpdateTable", "glue:GetPartitions"],
+      "Resource": [
+        "arn:aws:glue:us-east-1:851725469799:catalog",
+        "arn:aws:glue:us-east-1:851725469799:database/retail_analytics",
+        "arn:aws:glue:us-east-1:851725469799:table/retail_analytics/*"
+      ]
+    },
+    {
+      "Sid": "GlueJobLogs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "arn:aws:logs:us-east-1:851725469799:log-group:/aws-glue/*"
+    }
+  ]
+}

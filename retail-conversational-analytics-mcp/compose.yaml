@@ -1,0 +1,62 @@
+services:
+  cube:
+    image: cubejs/cube:v1.8.11
+    restart: unless-stopped
+    environment:
+      CUBEJS_DB_TYPE: athena
+      CUBEJS_DB_NAME: retail_analytics
+      CUBEJS_AWS_REGION: ${AWS_REGION}
+      CUBEJS_AWS_ATHENA_WORKGROUP: retail-analytics
+      CUBEJS_AWS_ATHENA_CATALOG: AwsDataCatalog
+      CUBEJS_AWS_S3_OUTPUT_LOCATION: s3://${DATA_BUCKET}/athena-results/
+      CUBEJS_API_SECRET: ${CUBEJS_API_SECRET}
+      CUBEJS_DEV_MODE: "false"
+      CUBEJS_TELEMETRY: "false"
+    volumes:
+      - ./cube:/cube/conf:ro
+    # Cube is reachable only inside the Docker network, never through a public host port.
+    logging:
+      driver: awslogs
+      options:
+        awslogs-region: ${AWS_REGION}
+        awslogs-group: /retail-conversation/application
+        awslogs-stream: cube
+
+  mcp:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./access.json:/app/access.json:ro
+      - oauth_state:/app/auth-state
+    depends_on:
+      - cube
+    logging:
+      driver: awslogs
+      options:
+        awslogs-region: ${AWS_REGION}
+        awslogs-group: /retail-conversation/application
+        awslogs-stream: mcp
+
+  caddy:
+    image: caddy:2.10.2
+    restart: unless-stopped
+    # CloudFront supplies public HTTPS. Its VPC origin reaches this HTTP listener;
+    # the EC2 security group allows port 80 only from CloudFront's managed group.
+    ports:
+      - "80:80"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - mcp
+    logging:
+      driver: awslogs
+      options:
+        awslogs-region: ${AWS_REGION}
+        awslogs-group: /retail-conversation/application
+        awslogs-stream: caddy
+
+volumes:
+  oauth_state:

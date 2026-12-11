@@ -1,0 +1,20 @@
+{
+    # CloudFront owns the public certificate; this private origin does not use ACME.
+    auto_https off
+}
+
+:80 {
+    # Apply this after the upstream headers so OAuth and analytics are never cached.
+    header >Cache-Control "no-store, no-transform"
+
+    # Forward every path, including OAuth discovery, consent, callbacks, and /mcp.
+    # Cube and the MCP container have no published host ports.
+    reverse_proxy mcp:8000 {
+        # The viewer policy is HTTPS-only. Override any supplied protocol header so
+        # the application constructs HTTPS redirects behind this HTTP origin.
+        header_up X-Forwarded-Proto https
+
+        # Send MCP stream events and heartbeat comments as soon as they arrive.
+        flush_interval -1
+    }
+}

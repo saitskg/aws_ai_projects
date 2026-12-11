@@ -1,0 +1,34 @@
+Generated/edited with the built-in ImageGen tool. White-background sketch style.
+
+LATEST ARCHITECTURE EDIT PROMPT (restore the essential data producer)
+Use case: precise-object-edit.
+Edit target: the attached existing white-background Ride Analytics on AWS architecture diagram.
+Change ONLY the two small top-left input boxes in the SOURCE & MIGRATION band. Replace "Historical SQL" with the two-line label "Data generator" / "historical mode". Replace "INSERT / UPDATE / DELETE" with the two-line label "Data generator" / "live mode". They are two modes of one Python script, not two AWS services; retain their existing arrows into Amazon RDS PostgreSQL. Keep these labels large and readable; widen the small boxes slightly if needed without overlapping arrows or RDS.
+Preserve every other component, arrow, label, white sketch style, title, three bands, manual start, manual AWS Console setup, single EMR job, Analytics Lambda API, three n8n tools, memory, and QuickSight unchanged. Do not introduce any new service, CloudFormation, Control Lambda, or freshness tool. Keep the pure white background.
+
+ARCHITECTURE REVISION PROMPT (edit of the preceding project diagram)
+Use case: precise-object-edit
+Edit target: this existing white-background sketch architecture diagram for the project.
+Update it for a completely manual setup workshop while preserving the current style, title, three bands, clear readable service names, data pipeline, analytical model, API, n8n agent with exactly three tools, Postgres memory, and QuickSight.
+Make these exact changes:
+1. Top left: replace "Historical loader" with "Historical SQL", and replace "Change simulator" with "INSERT / UPDATE / DELETE" (split into two or three readable lines if needed). Both still point to RDS PostgreSQL. These represent SQL run manually by the learner, not services.
+2. Replace "Manual run / EventBridge" with "Manual start" and preserve its arrow to AWS Step Functions. Do not show EventBridge anywhere.
+3. Keep Step Functions pointing to the single EMR job. Keep EMR replay, validation, publication, Silver/Gold, Glue partition registration, and current pointer exactly as they are.
+4. In the footer remove "CloudFormation + optional CodeBuild" and that icon completely. Replace it with "Manual AWS Console setup" and a small neutral mouse-pointer/browser icon. Replace "CloudWatch + SNS" with "CloudWatch logs" and keep Secrets Manager.
+5. Keep the bottom note "DMS captures changes continuously. Analytics refreshes when the pipeline runs."
+No provisioning scripts, no CloudFormation, no CodeBuild, no SNS, no EventBridge, no Control Lambda, no freshness tool. Only the existing Analytics Lambda API remains. Preserve a pure white background and generous spacing.
+
+DATA MODEL PROMPT
+Use case: infographic-diagram
+Asset type: repository README data-model image, high-resolution landscape 16:9.
+Primary request: create a clear technical data model diagram titled "Ride Analytics — Data Model" on pure white.
+Style: refined hand-drawn black-ink whiteboard sketch, clean printed readable text, crisp outlined table cards, subtle gray band labels. Generous spacing and precise connectors. No gradients, dark backgrounds, watermark, ornamental graphics.
+Composition: three horizontal sections.
+TOP section "PostgreSQL source". Three table cards in a row. Left card "drivers": "PK driver_id", "name • city • vehicle_type", "rating • is_active", "registration_date • updated_at". Middle card "rides": "PK ride_id", "FK driver_id", "FK passenger_id", "pickup_datetime • dropoff_datetime", "pickup/dropoff coordinates", "fare_amount • tip_amount", "surge_multiplier • ride_status", "updated_at". Right card "passengers": "PK passenger_id", "name • city", "registration_date • updated_at". Draw drivers 1 to many rides, passengers 1 to many rides. Put 1 and N labels next to correct ends.
+MIDDLE section "Lake transformation". Simple left to right chain of cards: "Bronze change history" with "Source fields + I/U/D + dms_change_seq + dms_commit_ts"; arrow "Replay latest event per primary key"; then "Silver current state" with "drivers • passengers • rides" and "Deletes applied • typed • validated". Arrow leads downward to Gold model. Add one small note "Silver and Gold use immutable snapshot_id partitions".
+BOTTOM section "Gold analytics". Arrange two small dimension cards "dim_drivers — one row / driver" and "dim_passengers — one row / passenger" with 1:N relationships to a central larger card "fact_rides — one row / ride" listing "ride_id • driver_id • passenger_id", "all ride statuses", "pickup_date • pickup_hour", "duration • distance • city • vehicle_type". Below or beside fact, three aggregate cards connected by derivation arrows (not relationship cardinality): "agg_daily_rides" / "one row / date"; "agg_driver_performance" / "one row / driver"; "agg_demand_patterns" / "one row / date + hour". Separate small card at far right "pipeline_status" with "one published snapshot pointer", "run_id • refreshed_at • landing_cutoff", "Filter snapshot_id = run_id". Dotted line from pipeline_status to Gold boundary.
+Footer note exact: "Revenue = completed rides only. Completion rate = completed / all rides. Dimensions show current values."
+Constraints: distinguish logical PK/FK relationships from aggregate derivations; do not label snapshots as SCD Type 2; no fabricated foreign keys to dates; memory is not in this business data model. Ensure readable typography with balanced table sizes.
+
+DATA MODEL CORRECTION PROMPT
+Edit this technical data model diagram. Preserve the white background, sketch style, overall layout, title, source relationships, and all other content. Correct only these four field areas; do not invent any additional columns. In source rides replace 'pickup_lat • pickup_lng' with 'pickup_latitude • pickup_longitude', and replace 'dropoff_lat • dropoff_lng' with 'dropoff_latitude • dropoff_longitude'. In bottom agg_daily_rides card the body must contain exactly these six lines: pickup_date; total_rides; completed_rides; cancelled_rides; total_revenue; completion_rate. In bottom agg_driver_performance card the body must contain exactly these six lines: driver_id; total_trips; completed_trips; total_earnings; total_tips; completion_rate. Remove the incorrect date and avg_rating fields from that card. In bottom agg_demand_patterns card the body must contain exactly these five lines: pickup_date; pickup_hour; ride_count; completed_rides; total_revenue. Remove avg_surge_multiplier and total_rides from that card. Keep the aggregate card titles and grain subtitles unchanged. All text must remain readable; widen or slightly enlarge the cards if necessary without changing the relationship diagram.

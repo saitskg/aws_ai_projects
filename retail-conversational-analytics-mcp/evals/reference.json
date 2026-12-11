@@ -1,0 +1,458 @@
+{
+  "2011-12-07": {
+    "totals": {
+      "gross_sales": "10370104.50",
+      "credit_value": "726946.20",
+      "net_sales": "9643158.30",
+      "orders": 19792,
+      "credit_notes": 3811,
+      "units_sold": 5458249,
+      "units_cancelled": 195905,
+      "average_order_value": "523.9543502425222312045270816",
+      "credit_value_rate": "0.07010018076481292932004687127",
+      "valid_lines": 532775
+    },
+    "cases": [
+      {
+        "country": "Germany",
+        "start_date": "2011-11-23",
+        "end_date": "2011-11-30",
+        "expected": {
+          "gross_sales": "8529.79",
+          "credit_value": "60.48",
+          "net_sales": "8469.31",
+          "orders": 20,
+          "credit_notes": 1,
+          "units_sold": 4134,
+          "units_cancelled": 288,
+          "average_order_value": "426.4895",
+          "credit_value_rate": "0.007090444196164266646658358529",
+          "valid_lines": 336
+        }
+      },
+      {
+        "country": "Germany",
+        "start_date": "2011-12-01",
+        "end_date": "2011-12-07",
+        "expected": {
+          "gross_sales": "5106.25",
+          "credit_value": "80.72",
+          "net_sales": "5025.53",
+          "orders": 12,
+          "credit_notes": 4,
+          "units_sold": 2134,
+          "units_cancelled": 50,
+          "average_order_value": "425.5208333333333333333333333",
+          "credit_value_rate": "0.01580807833537331701346389229",
+          "valid_lines": 188
+        }
+      },
+      {
+        "country": "United Kingdom",
+        "start_date": "2011-11-23",
+        "end_date": "2011-11-30",
+        "expected": {
+          "gross_sales": "340305.84",
+          "credit_value": "6730.23",
+          "net_sales": "333575.61",
+          "orders": 669,
+          "credit_notes": 76,
+          "units_sold": 156179,
+          "units_cancelled": 2050,
+          "average_order_value": "508.6783856502242152466367713",
+          "credit_value_rate": "0.01977700412076383996231154893",
+          "valid_lines": 22569
+        }
+      },
+      {
+        "country": "United Kingdom",
+        "start_date": "2011-12-01",
+        "end_date": "2011-12-07",
+        "expected": {
+          "gross_sales": "317365.03",
+          "credit_value": "34412.53",
+          "net_sales": "282952.50",
+          "orders": 595,
+          "credit_notes": 105,
+          "units_sold": 163724,
+          "units_cancelled": 1579,
+          "average_order_value": "533.3866050420168067226890756",
+          "credit_value_rate": "0.1084320159659682731900234881",
+          "valid_lines": 17654
+        }
+      },
+      {
+        "country": "France",
+        "start_date": "2011-11-23",
+        "end_date": "2011-11-30",
+        "expected": {
+          "gross_sales": "9230.61",
+          "credit_value": "868.80",
+          "net_sales": "8361.81",
+          "orders": 17,
+          "credit_notes": 6,
+          "units_sold": 5125,
+          "units_cancelled": 761,
+          "average_order_value": "542.9770588235294117647058824",
+          "credit_value_rate": "0.09412162359800706562188197746",
+          "valid_lines": 445
+        }
+      },
+      {
+        "country": "France",
+        "start_date": "2011-12-01",
+        "end_date": "2011-12-07",
+        "expected": {
+          "gross_sales": "6861.57",
+          "credit_value": "208.89",
+          "net_sales": "6652.68",
+          "orders": 16,
+          "credit_notes": 2,
+          "units_sold": 3659,
+          "units_cancelled": 151,
+          "average_order_value": "428.848125",
+          "credit_value_rate": "0.03044346993472339420861406355",
+          "valid_lines": 318
+        }
+      },
+      {
+        "country": "EIRE",
+        "start_date": "2011-11-23",
+        "end_date": "2011-11-30",
+        "expected": {
+          "gross_sales": "4981.64",
+          "credit_value": "29.85",
+          "net_sales": "4951.79",
+          "orders": 9,
+          "credit_notes": 1,
+          "units_sold": 2052,
+          "units_cancelled": 9,
+          "average_order_value": "553.5155555555555555555555556",
+          "credit_value_rate": "0.005992002633670839321990348560",
+          "valid_lines": 210
+        }
+      },
+      {
+        "country": "EIRE",
+        "start_date": "2011-12-01",
+        "end_date": "2011-12-07",
+        "expected": {
+          "gross_sales": "6256.75",
+          "credit_value": "17.85",
+          "net_sales": "6238.90",
+          "orders": 9,
+          "credit_notes": 2,
+          "units_sold": 3316,
+          "units_cancelled": 3,
+          "average_order_value": "695.1944444444444444444444444",
+          "credit_value_rate": "0.002852918847644543892595996324",
+          "valid_lines": 263
+        }
+      }
+    ]
+  },
+  "2011-12-08": {
+    "totals": {
+      "gross_sales": "10452599.50",
+      "credit_value": "728023.42",
+      "net_sales": "9724576.08",
+      "orders": 19912,
+      "credit_notes": 3831,
+      "units_sold": 5493334,
+      "units_cancelled": 196544,
+      "average_order_value": "524.9397097227802330253113700",
+      "credit_value_rate": "0.06964998706781026097862067709",
+      "valid_lines": 537709
+    },
+    "cases": [
+      {
+        "country": "Germany",
+        "start_date": "2011-11-23",
+        "end_date": "2011-11-30",
+        "expected": {
+          "gross_sales": "8529.79",
+          "credit_value": "60.48",
+          "net_sales": "8469.31",
+          "orders": 20,
+          "credit_notes": 1,
+          "units_sold": 4134,
+          "units_cancelled": 288,
+          "average_order_value": "426.4895",
+          "credit_value_rate": "0.007090444196164266646658358529",
+          "valid_lines": 336
+        }
+      },
+      {
+        "country": "Germany",
+        "start_date": "2011-12-01",
+        "end_date": "2011-12-07",
+        "expected": {
+          "gross_sales": "5106.25",
+          "credit_value": "80.72",
+          "net_sales": "5025.53",
+          "orders": 12,
+          "credit_notes": 4,
+          "units_sold": 2134,
+          "units_cancelled": 50,
+          "average_order_value": "425.5208333333333333333333333",
+          "credit_value_rate": "0.01580807833537331701346389229",
+          "valid_lines": 188
+        }
+      },
+      {
+        "country": "United Kingdom",
+        "start_date": "2011-11-23",
+        "end_date": "2011-11-30",
+        "expected": {
+          "gross_sales": "340305.84",
+          "credit_value": "6730.23",
+          "net_sales": "333575.61",
+          "orders": 669,
+          "credit_notes": 76,
+          "units_sold": 156179,
+          "units_cancelled": 2050,
+          "average_order_value": "508.6783856502242152466367713",
+          "credit_value_rate": "0.01977700412076383996231154893",
+          "valid_lines": 22569
+        }
+      },
+      {
+        "country": "United Kingdom",
+        "start_date": "2011-12-01",
+        "end_date": "2011-12-07",
+        "expected": {
+          "gross_sales": "317365.03",
+          "credit_value": "34412.53",
+          "net_sales": "282952.50",
+          "orders": 595,
+          "credit_notes": 105,
+          "units_sold": 163724,
+          "units_cancelled": 1579,
+          "average_order_value": "533.3866050420168067226890756",
+          "credit_value_rate": "0.1084320159659682731900234881",
+          "valid_lines": 17654
+        }
+      },
+      {
+        "country": "France",
+        "start_date": "2011-11-23",
+        "end_date": "2011-11-30",
+        "expected": {
+          "gross_sales": "9230.61",
+          "credit_value": "868.80",
+          "net_sales": "8361.81",
+          "orders": 17,
+          "credit_notes": 6,
+          "units_sold": 5125,
+          "units_cancelled": 761,
+          "average_order_value": "542.9770588235294117647058824",
+          "credit_value_rate": "0.09412162359800706562188197746",
+          "valid_lines": 445
+        }
+      },
+      {
+        "country": "France",
+        "start_date": "2011-12-01",
+        "end_date": "2011-12-07",
+        "expected": {
+          "gross_sales": "6861.57",
+          "credit_value": "208.89",
+          "net_sales": "6652.68",
+          "orders": 16,
+          "credit_notes": 2,
+          "units_sold": 3659,
+          "units_cancelled": 151,
+          "average_order_value": "428.848125",
+          "credit_value_rate": "0.03044346993472339420861406355",
+          "valid_lines": 318
+        }
+      },
+      {
+        "country": "EIRE",
+        "start_date": "2011-11-23",
+        "end_date": "2011-11-30",
+        "expected": {
+          "gross_sales": "4981.64",
+          "credit_value": "29.85",
+          "net_sales": "4951.79",
+          "orders": 9,
+          "credit_notes": 1,
+          "units_sold": 2052,
+          "units_cancelled": 9,
+          "average_order_value": "553.5155555555555555555555556",
+          "credit_value_rate": "0.005992002633670839321990348560",
+          "valid_lines": 210
+        }
+      },
+      {
+        "country": "EIRE",
+        "start_date": "2011-12-01",
+        "end_date": "2011-12-07",
+        "expected": {
+          "gross_sales": "6256.75",
+          "credit_value": "17.85",
+          "net_sales": "6238.90",
+          "orders": 9,
+          "credit_notes": 2,
+          "units_sold": 3316,
+          "units_cancelled": 3,
+          "average_order_value": "695.1944444444444444444444444",
+          "credit_value_rate": "0.002852918847644543892595996324",
+          "valid_lines": 263
+        }
+      }
+    ]
+  },
+  "2011-12-09": {
+    "totals": {
+      "gross_sales": "10655622.48",
+      "credit_value": "896812.49",
+      "net_sales": "9758809.99",
+      "orders": 19959,
+      "credit_notes": 3836,
+      "units_sold": 5588375,
+      "units_cancelled": 277574,
+      "average_order_value": "533.8755689162783706598526980",
+      "credit_value_rate": "0.08416331300055592810378920256",
+      "valid_lines": 539391
+    },
+    "cases": [
+      {
+        "country": "Germany",
+        "start_date": "2011-11-23",
+        "end_date": "2011-11-30",
+        "expected": {
+          "gross_sales": "8529.79",
+          "credit_value": "60.48",
+          "net_sales": "8469.31",
+          "orders": 20,
+          "credit_notes": 1,
+          "units_sold": 4134,
+          "units_cancelled": 288,
+          "average_order_value": "426.4895",
+          "credit_value_rate": "0.007090444196164266646658358529",
+          "valid_lines": 336
+        }
+      },
+      {
+        "country": "Germany",
+        "start_date": "2011-12-01",
+        "end_date": "2011-12-07",
+        "expected": {
+          "gross_sales": "5106.25",
+          "credit_value": "80.72",
+          "net_sales": "5025.53",
+          "orders": 12,
+          "credit_notes": 4,
+          "units_sold": 2134,
+          "units_cancelled": 50,
+          "average_order_value": "425.5208333333333333333333333",
+          "credit_value_rate": "0.01580807833537331701346389229",
+          "valid_lines": 188
+        }
+      },
+      {
+        "country": "United Kingdom",
+        "start_date": "2011-11-23",
+        "end_date": "2011-11-30",
+        "expected": {
+          "gross_sales": "342408.22",
+          "credit_value": "6730.23",
+          "net_sales": "335677.99",
+          "orders": 672,
+          "credit_notes": 76,
+          "units_sold": 157241,
+          "units_cancelled": 2050,
+          "average_order_value": "509.5360416666666666666666667",
+          "credit_value_rate": "0.01965557368920640982275483924",
+          "valid_lines": 22619
+        }
+      },
+      {
+        "country": "United Kingdom",
+        "start_date": "2011-12-01",
+        "end_date": "2011-12-07",
+        "expected": {
+          "gross_sales": "317365.03",
+          "credit_value": "34412.53",
+          "net_sales": "282952.50",
+          "orders": 595,
+          "credit_notes": 105,
+          "units_sold": 163724,
+          "units_cancelled": 1579,
+          "average_order_value": "533.3866050420168067226890756",
+          "credit_value_rate": "0.1084320159659682731900234881",
+          "valid_lines": 17654
+        }
+      },
+      {
+        "country": "France",
+        "start_date": "2011-11-23",
+        "end_date": "2011-11-30",
+        "expected": {
+          "gross_sales": "9230.61",
+          "credit_value": "868.80",
+          "net_sales": "8361.81",
+          "orders": 17,
+          "credit_notes": 6,
+          "units_sold": 5125,
+          "units_cancelled": 761,
+          "average_order_value": "542.9770588235294117647058824",
+          "credit_value_rate": "0.09412162359800706562188197746",
+          "valid_lines": 445
+        }
+      },
+      {
+        "country": "France",
+        "start_date": "2011-12-01",
+        "end_date": "2011-12-07",
+        "expected": {
+          "gross_sales": "6861.57",
+          "credit_value": "208.89",
+          "net_sales": "6652.68",
+          "orders": 16,
+          "credit_notes": 2,
+          "units_sold": 3659,
+          "units_cancelled": 151,
+          "average_order_value": "428.848125",
+          "credit_value_rate": "0.03044346993472339420861406355",
+          "valid_lines": 318
+        }
+      },
+      {
+        "country": "EIRE",
+        "start_date": "2011-11-23",
+        "end_date": "2011-11-30",
+        "expected": {
+          "gross_sales": "4981.64",
+          "credit_value": "29.85",
+          "net_sales": "4951.79",
+          "orders": 9,
+          "credit_notes": 1,
+          "units_sold": 2052,
+          "units_cancelled": 9,
+          "average_order_value": "553.5155555555555555555555556",
+          "credit_value_rate": "0.005992002633670839321990348560",
+          "valid_lines": 210
+        }
+      },
+      {
+        "country": "EIRE",
+        "start_date": "2011-12-01",
+        "end_date": "2011-12-07",
+        "expected": {
+          "gross_sales": "6256.75",
+          "credit_value": "17.85",
+          "net_sales": "6238.90",
+          "orders": 9,
+          "credit_notes": 2,
+          "units_sold": 3316,
+          "units_cancelled": 3,
+          "average_order_value": "695.1944444444444444444444444",
+          "credit_value_rate": "0.002852918847644543892595996324",
+          "valid_lines": 263
+        }
+      }
+    ]
+  }
+}

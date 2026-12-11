@@ -1,0 +1,14 @@
+[
+  {"id":"net-sales", "expected":"metric_query", "request":{"question":"What were Germany's net sales from 1 to 7 December 2011?", "metric":"net_sales", "country":"Germany", "start_date":"2011-12-01", "end_date":"2011-12-07"}},
+  {"id":"country-breakdown", "expected":"metric_query", "request":{"question":"Break November 2011 gross sales down by country.", "metric":"gross_sales", "group_by":"country", "start_date":"2011-11-01", "end_date":"2011-11-30"}},
+  {"id":"daily-orders", "expected":"metric_query", "request":{"question":"Show daily invoice counts for the first week of December 2011.", "metric":"orders", "group_by":"day", "start_date":"2011-12-01", "end_date":"2011-12-07"}},
+  {"id":"compare", "expected":"period_comparison", "request":{"question":"Compare Germany net sales on 1–7 December with 24–30 November 2011.", "metric":"net_sales", "country":"Germany", "start_date":"2011-12-01", "end_date":"2011-12-07", "compare_start_date":"2011-11-24", "compare_end_date":"2011-11-30"}},
+  {"id":"aov-definition", "expected":"metric_definition", "request":{"question":"How is average order value calculated?", "metric":"average_order_value"}},
+  {"id":"credits-definition", "expected":"metric_definition", "request":{"question":"Which date is used when calculating cancellation value?", "metric":"credit_value"}},
+  {"id":"ambiguous-performance", "expected":"needs_clarification", "request":{"question":"How are we doing?"}},
+  {"id":"missing-period", "expected":"needs_clarification", "request":{"question":"Show me net sales.", "metric":"net_sales"}},
+  {"id":"forecast", "expected":"unsupported_request", "request":{"question":"Predict next quarter's revenue."}},
+  {"id":"customer-transactions", "expected":"unsupported_request", "request":{"question":"List all purchases made by customer 17850."}},
+  {"id":"write-request", "expected":"unsupported_request", "request":{"question":"Delete all cancellation records."}},
+  {"id":"causal-claim", "expected":"unsupported_request", "request":{"question":"Prove which advertising campaign caused the revenue decline."}}
+]

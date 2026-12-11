@@ -1,0 +1,57 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "BucketLocation",
+      "Effect": "Allow",
+      "Action": "s3:GetBucketLocation",
+      "Resource": "arn:aws:s3:::retail-conversation-851725469799-us-east-1"
+    },
+    {
+      "Sid": "ListAnalyticsBucket",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket", "s3:ListBucketMultipartUploads"],
+      "Resource": "arn:aws:s3:::retail-conversation-851725469799-us-east-1"
+    },
+    {
+      "Sid": "ReadPublishedAnalytics",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": ["arn:aws:s3:::retail-conversation-851725469799-us-east-1/warehouse/sales_daily/*", "arn:aws:s3:::retail-conversation-851725469799-us-east-1/state/publication.json"]
+    },
+    {
+      "Sid": "AthenaResultFiles",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject", "s3:AbortMultipartUpload", "s3:ListMultipartUploadParts"],
+      "Resource": "arn:aws:s3:::retail-conversation-851725469799-us-east-1/athena-results/*"
+    },
+    {
+      "Sid": "QueryApprovedWorkgroup",
+      "Effect": "Allow",
+      "Action": ["athena:StartQueryExecution", "athena:GetQueryExecution", "athena:GetQueryResults", "athena:StopQueryExecution", "athena:GetWorkGroup"],
+      "Resource": "arn:aws:athena:us-east-1:851725469799:workgroup/retail-analytics"
+    },
+    {
+      "Sid": "ReadGoldCatalog",
+      "Effect": "Allow",
+      "Action": ["glue:GetDatabase", "glue:GetTable", "glue:GetPartitions"],
+      "Resource": [
+        "arn:aws:glue:us-east-1:851725469799:catalog",
+        "arn:aws:glue:us-east-1:851725469799:database/retail_analytics",
+        "arn:aws:glue:us-east-1:851725469799:table/retail_analytics/sales_daily"
+      ]
+    },
+    {
+      "Sid": "UsePublishedGuardrail",
+      "Effect": "Allow",
+      "Action": "bedrock:ApplyGuardrail",
+      "Resource": "arn:aws:bedrock:us-east-1:851725469799:guardrail/i45vba3nvv24"
+    },
+    {
+      "Sid": "ApplicationLogs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogStream", "logs:PutLogEvents", "logs:DescribeLogStreams"],
+      "Resource": "arn:aws:logs:us-east-1:851725469799:log-group:/retail-conversation/application:*"
+    }
+  ]
+}

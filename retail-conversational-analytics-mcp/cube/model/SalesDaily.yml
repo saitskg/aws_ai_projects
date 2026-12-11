@@ -1,0 +1,52 @@
+cubes:
+  - name: SalesDaily
+    sql_table: retail_analytics.sales_daily
+    description: Daily retail metrics in GBP, with cancellations attributed to their document date.
+
+    # The MCP-issued publicationId also isolates each completed load's query cache.
+    refresh_key:
+      every: 1 hour
+
+    dimensions:
+      - name: business_date
+        sql: business_date
+        type: time
+      - name: country
+        sql: country
+        type: string
+
+    measures:
+      - name: gross_sales
+        sql: gross_sales
+        type: sum
+        description: Positive-quantity sales invoice value in GBP.
+      - name: credit_value
+        sql: credit_value
+        type: sum
+        description: Absolute cancellation value on the cancellation document date, in GBP.
+      - name: net_sales
+        sql: net_sales
+        type: sum
+        description: Gross sales less cancellation value, in GBP.
+      - name: orders
+        sql: orders
+        type: sum
+        description: Distinct sales invoices within each date and country, summed across those groups.
+      - name: credit_notes
+        sql: credit_notes
+        type: sum
+      - name: units_sold
+        sql: units_sold
+        type: sum
+      - name: units_cancelled
+        sql: units_cancelled
+        type: sum
+      # Ratios use summed components; averaging daily averages would produce incorrect totals.
+      - name: average_order_value
+        sql: "1.0 * {gross_sales} / NULLIF({orders}, 0)"
+        type: number
+        description: Gross sales per sales invoice, in GBP; null for a zero denominator.
+      - name: credit_value_rate
+        sql: "1.0 * {credit_value} / NULLIF({gross_sales}, 0)"
+        type: number
+        description: Cancellation value divided by gross sales, as a fraction.

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+access.json
+data/online-retail.zip
+data/batches/
+data/profile.json
+evals/results/
+.DS_Store

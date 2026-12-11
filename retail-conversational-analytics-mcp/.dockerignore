@@ -1,0 +1,9 @@
+.venv
+.git
+.env
+access.json
+data
+evals
+docs
+__pycache__
+*.pyc
